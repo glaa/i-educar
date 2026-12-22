@@ -72,6 +72,13 @@ RUN apk del .phpize_deps
 
 RUN ln -s /var/www/ieducar/artisan /usr/local/bin/artisan
 
+# Java 8 (JRE) para o pacote de relatórios (JasperReports/JasperStarter)
+RUN apk add --no-cache fontconfig ttf-dejavu \
+ && mkdir -p /opt/java8 \
+ && curl -fsSL "https://api.adoptium.net/v3/binary/latest/8/ga/alpine-linux/x64/jre/hotspot/normal/eclipse" \
+    | tar -xz -C /opt/java8 --strip-components=1 \
+ && ln -sf /opt/java8/bin/java /usr/local/bin/java
+
 # Argumentos para UID e GID do usuário do host
 # Esses valores devem ser passados pelo docker-compose.yml
 # para garantir que os arquivos gerados no volume montado
