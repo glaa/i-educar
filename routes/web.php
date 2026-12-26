@@ -10,7 +10,10 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes(['register' => false]);
 
-Route::get('/', [WebController::class, 'home']);
+// Route::get('/', [WebController::class, 'home']);
+Route::get('/', function () {
+    return view('homepage');
+})->name('homepage');
 
 Route::view('/docs-api', 'docs/api/index');
 
